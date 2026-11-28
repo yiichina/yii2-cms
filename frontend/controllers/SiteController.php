@@ -101,7 +101,10 @@ class SiteController extends Controller
 
     public function actionView($id)
     {
-        $model = Post::findOne($id);
+        $model = Post::findOne(['id' => $id, 'status' => [Post::STATUS_PUBLISHED, Post::STATUS_FEATURED]]);
+        if ($model === null) {
+            throw new NotFoundHttpException('The requested page does not exist.');
+        }
         return $this->render('/' . $model->pubport->template->key, $model->attributes);
     }
 
